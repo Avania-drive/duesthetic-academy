@@ -438,3 +438,7 @@ em{
   .section{ padding:60px 0; }
   .grid-3, .grid-4{ grid-template-columns:1fr; }
 }
+
+/* Aviso de aceptación de Términos junto al botón de reserva */
+.terms-note{ display:block; margin-top:12px; font-size:.78rem; color:var(--text-faint); }
+.terms-note a{ color:var(--gold-2); text-decoration:underline; }
