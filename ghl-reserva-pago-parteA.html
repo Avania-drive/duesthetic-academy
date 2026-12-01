@@ -54,5 +54,44 @@
     <span class="amount">500€</span>
   </div>
 </div>
+<!-- CASILLA OBLIGATORIA DE ACCESO INMEDIATO (alta seQura) — va justo encima
+     del Order Form. Bloquea el botón de pago del Order Form hasta que se
+     marque. Si se prefiere, puede sustituirse por un campo checkbox
+     obligatorio nativo dentro del propio Order Form de GHL con el mismo texto. -->
+<style>
+  .dq-consent{ max-width:560px; margin:18px auto 6px; padding:14px 16px; border:1px solid #2a2419; border-radius:12px; background:#17140f; font-family:'Poppins',sans-serif; }
+  .dq-consent label{ display:flex; gap:12px; align-items:flex-start; cursor:pointer; color:#b8b0a2; font-size:.86rem; line-height:1.55; }
+  .dq-consent input{ margin-top:3px; width:18px; height:18px; flex:0 0 18px; accent-color:#c9962f; cursor:pointer; }
+  .dq-consent a{ color:#f2cf6b; text-decoration:underline; }
+  .dq-consent .dq-consent-error{ display:none; margin:8px 0 0 30px; color:#e57373; font-size:.8rem; }
+  .dq-consent.is-invalid{ border-color:#e57373; }
+  .dq-consent.is-invalid .dq-consent-error{ display:block; }
+</style>
+<div class="dq-consent" id="dqConsent">
+  <label for="dqConsentCheck">
+    <input type="checkbox" id="dqConsentCheck" name="acceso_inmediato" required>
+    <span>Solicito el acceso inmediato al temario online y entiendo que, una vez accedido, pierdo el derecho de desistimiento. <a href="https://www.duesthetic.com/desistimiento.html" target="_blank" rel="noopener">Política de desistimiento</a> *</span>
+  </label>
+  <p class="dq-consent-error">Debes marcar esta casilla para continuar con el pago.</p>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('dqConsent'), chk=document.getElementById('dqConsentCheck');
+  if(!box||!chk) return;
+  var FORM='[id^="one-step-order"],[id^="two-step-order"],.c-order,.order-form,form';
+  function inOrderForm(el){ return el && el.closest && el.closest(FORM) && !box.contains(el); }
+  function isPayTrigger(el){ var b=el.closest && el.closest('button,[type="submit"],.form-btn,.btn'); return b && inOrderForm(b); }
+  function block(e){
+    if(chk.checked) return;
+    e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
+    box.classList.add('is-invalid');
+    box.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  window.addEventListener('click',function(e){ if(isPayTrigger(e.target)) block(e); },true);
+  window.addEventListener('submit',function(e){ if(inOrderForm(e.target)) block(e); },true);
+  chk.addEventListener('change',function(){ if(chk.checked) box.classList.remove('is-invalid'); });
+})();
+</script>
+
 <!-- El Row con el Order Form nativo de GHL (ver instrucciones arriba)
      va aquí debajo. -->

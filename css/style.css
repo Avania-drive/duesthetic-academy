@@ -604,3 +604,9 @@ em{
 /* Aviso de aceptación de Términos junto al botón de reserva */
 .terms-note{ display:block; margin-top:10px; font-size:.75rem; color:var(--text-faint); }
 .terms-note a{ color:var(--gold-2); text-decoration:underline; }
+
+/* Duración del programa (alta seQura) */
+.program-duration{ font-size:.88rem; color:var(--text-dim); line-height:1.6; }
+.program-duration strong{ color:var(--gold-2); font-weight:600; }
+.section-head .program-duration{ margin-top:12px; }
+.program-duration--card{ margin:4px 0 18px; padding:10px 14px; border-left:2px solid var(--gold-1); background:rgba(242,207,107,.05); border-radius:4px; }
